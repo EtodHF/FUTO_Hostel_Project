@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUTO SmartAlloc | Student Housing Portal</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark futo-green-bg shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fa-solid fa-graduation-cap me-2"></i>FUTO SmartAlloc
+            </a>
+            <span class="navbar-text text-white" id="user-display">
+                </span>
+        </div>
+    </nav>
+
+    <main class="container mt-5">
+
+        <section id="login-section" class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow border-0">
+                    <div class="card-body p-5 text-center">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/c/c2/FUTO_logo.png" alt="FUTO Logo" width="80" class="mb-4">
+                        <h4 class="mb-3 fw-bold text-secondary">Student Login</h4>
+                        <p class="text-muted small mb-4">Enter your Reg Number to access the 2025/2026 Hostel Allocation Portal.</p>
+                        
+                        <form id="login-form">
+                            <div class="mb-3 text-start">
+                                <label class="form-label fw-bold small">Reg Number</label>
+                                <input type="text" id="reg-no" class="form-control form-control-lg" placeholder="e.g. 2021/12345" required>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100 btn-lg futo-btn">
+                                Proceed to Dashboard <i class="fa-solid fa-arrow-right ms-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard-section" class="d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold text-secondary">Select a Hostel</h3>
+                <button class="btn btn-outline-danger btn-sm" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 hostel-card" onclick="openHostel('Hall A')">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-box bg-success-subtle text-success mb-3 rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="fa-solid fa-person fa-2x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Hall A (Male)</h5>
+                            <p class="card-text text-muted small">Close to SEET Head. 4-Man Rooms.</p>
+                            <span class="badge bg-success">Available</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 hostel-card" onclick="openHostel('Hall C')">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-box bg-warning-subtle text-warning mb-3 rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="fa-solid fa-person-dress fa-2x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Hall C (Female)</h5>
+                            <p class="card-text text-muted small">Close to SAAT. 4-Man Rooms.</p>
+                            <span class="badge bg-success">Available</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 hostel-card" onclick="openHostel('NDDC')">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-box bg-info-subtle text-info mb-3 rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="fa-solid fa-building-user fa-2x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">NDDC Hostel</h5>
+                            <p class="card-text text-muted small">Executive Suites. Self-Contained.</p>
+                            <span class="badge bg-danger">Low Availability</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="room-section" class="d-none">
+            <button class="btn btn-outline-secondary mb-3" onclick="backToDashboard()">
+                <i class="fa-solid fa-arrow-left"></i> Back to Hostels
+            </button>
+            
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold" id="selected-hostel-name">Hall A - Room Selection</h5>
+                    <small class="text-muted">Click a <span class="text-success fw-bold">Green Bed</span> to select it.</small>
+                </div>
+                <div class="card-body">
+                    <div id="rooms-container" class="row g-3">
+                        </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="modal fade" id="receiptModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header futo-green-bg text-white">
+                    <h5 class="modal-title"><i class="fa-solid fa-check-circle me-2"></i>Booking Confirmed!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center" id="receipt-content">
+                    </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" onclick="window.print()">Print Receipt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
